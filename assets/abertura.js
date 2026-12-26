@@ -38,5 +38,8 @@
 
   ir.addEventListener('click', () => { Som.assume(video); Som.toque(); location.hash = 'confirmar'; mostra(true); });
   addEventListener('hashchange', () => mostra(location.hash === '#confirmar'));
-  mostra(location.hash === '#confirmar');
+  // Ao abrir ou recarregar, sempre começa pelo vídeo. Só quem volta do administrador (#convite) cai direto na confirmação.
+  const direto = location.hash === '#convite';
+  if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+  mostra(direto);
 })();
