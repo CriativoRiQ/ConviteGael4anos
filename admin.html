@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Confirmações, festa do Gael</title>
+<link rel="icon" href="assets/icone.png">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body class="adm">
+<main>
+  <form class="entrar" id="entrar">
+    <img src="assets/logo-3d.webp" width="1680" height="1801" alt="Toy Story do Gael, 4 anos">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" inputmode="numeric" autocomplete="current-password" required>
+    <p class="erro" id="erroSenha" role="alert"></p>
+    <button class="botao" id="ver"><span>Ver confirmações</span></button>
+    <p class="acoes"><a href="./#convite">Voltar ao convite</a></p>
+  </form>
+  <div id="painel" hidden>
+    <header><img src="assets/logo-3d.webp" width="1680" height="1801" alt=""><h1>Confirmações da festa</h1></header>
+    <p class="total"><b id="tot">0</b> <span id="totTxt"></span></p>
+    <div class="acoes">
+      <button type="button" id="baixar">Baixar planilha</button>
+      <button type="button" id="atualizar">Atualizar</button>
+      <a href="./#convite">Ver convite</a>
+      <button type="button" id="sair">Sair</button>
+    </div>
+    <p class="erro" id="erroLista" role="alert"></p>
+    <p class="vazio" id="vazio">Ninguém confirmou ainda. Assim que alguém confirmar pelo link do convite, o nome aparece aqui.</p>
+    <ol class="lista" id="lista"></ol>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
