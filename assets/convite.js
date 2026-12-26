@@ -33,10 +33,12 @@
     enviar.disabled = true;
     rotulo.textContent = 'Confirmando...';
     try {
-      const corpo = new FormData(form);
+      if (!API) throw new Error('O convite ainda não foi ligado à planilha.');
+      const corpo = new URLSearchParams(new FormData(form));
+      corpo.set('acao', 'confirmar');
       corpo.set('nome', quem);
       corpo.set('id', id);
-      const r = await fetch('confirmar.php', { method: 'POST', body: corpo });
+      const r = await fetch(API, { method: 'POST', body: corpo });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || !j.ok) throw new Error(j.erro || 'Não conseguimos salvar agora. Tente de novo em instantes.');
       $('#quem').textContent = ', ' + quem.split(' ')[0];
